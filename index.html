@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Max Hair &amp; Beauty Studio — Pal-Adajan, Surat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — Vogue Editorial Luxury Salon
+       Alabaster Silk · Deep Espresso Charcoal · Brushed Rose-Bronze
+       Zero calculators, zero demo bars, zero AI glow blobs
+       ============================================================ */
+    :root {
+      --silk: #FAF8F5;
+      --paper: #FFFFFF;
+      --champagne: #F2ECE4;
+      --espresso: #1A1715;
+      --espresso-2: #27221E;
+      --bronze: #9C6F56;
+      --bronze-light: #D7B49E;
+      --ink: #1C1917;
+      --ink-2: #5D554F;
+      --ink-3: #8C827A;
+      --line: #E5DED5;
+      --line-dark: #D1C7BB;
+      --wa: #1A8B4B;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --r: 12px;
+      --r-lg: 20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      background: var(--silk);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Zero horizontal overflow on grid items */
+    .hero-grid > *, .look-grid > *, .bridal-grid > *, .book-grid > *, .rev-grid > *, .foot-grid > * { min-width: 0; }
+
+    /* Bulletproof container */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin-inline: auto;
+      padding-inline: 28px;
+    }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .brand-main {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--bronze);
+      margin-top: 3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .nav-links a:hover { color: var(--espresso); }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-cta {
+      background: var(--espresso);
+      color: #FFFFFF;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s;
+    }
+    .nav-cta:hover { background: var(--bronze); }
+    .sel-badge {
+      background: var(--bronze-light);
+      color: var(--espresso);
+      font-size: 10.5px;
+      font-weight: 700;
+      min-width: 18px; height: 18px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    /* ============================================================
+       HERO — High-Fashion Split (Fits Above the Fold on 1366×768!)
+       ============================================================ */
+    .hero {
+      padding: 36px 0 46px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+      margin: 0 0 16px;
+      color: var(--espresso);
+    }
+    .hero h1 em { font-style: italic; color: var(--bronze); font-weight: 500; }
+    .hero-lead {
+      font-size: 15.5px;
+      color: var(--ink-2);
+      max-width: 450px;
+      margin: 0 0 26px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .btn-dark { background: var(--espresso); color: #FFFFFF; }
+    .btn-dark:hover { background: var(--bronze); }
+    .btn-line { background: transparent; color: var(--espresso); border-color: var(--line-dark); }
+    .btn-line:hover { border-color: var(--espresso); }
+    .btn-bronze { background: var(--bronze-light); color: var(--espresso); }
+    .btn-bronze:hover { background: #E5C9B7; }
+    .btn-wa { background: var(--wa); color: #FFFFFF; }
+    .btn-wa:hover { background: #14713C; }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-dark);
+    }
+    .h-stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--espresso);
+      line-height: 1;
+    }
+    .h-stat span { font-size: 11.5px; color: var(--ink-2); }
+
+    .hero-photo {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3.1;
+      max-height: 440px;
+      width: 100%;
+      background: var(--champagne);
+      border: 1px solid var(--line);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    section { padding: 72px 0; }
+    .bg-paper { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--bronze);
+      margin-bottom: 8px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.06;
+      margin: 0;
+      color: var(--espresso);
+    }
+    .sec-sub {
+      color: var(--ink-2);
+      font-size: 14.5px;
+      max-width: 420px;
+      margin: 0;
+    }
+
+    /* ============================================================
+       LOOKBOOK GRID (6 UNIQUE REAL SALON PHOTOS — 3×2)
+       ============================================================ */
+    .look-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .look-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .look-card:hover { transform: translateY(-3px); border-color: var(--bronze); }
+    .look-img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--champagne);
+    }
+    .look-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform 0.5s ease; }
+    .look-card:hover .look-img img { transform: scale(1.04); }
+    .look-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; }
+    .look-cat { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bronze); margin-bottom: 4px; }
+    .look-body h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--espresso); line-height: 1.15; }
+    .look-body p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+    /* ============================================================
+       INTERACTIVE SERVICE MENU (SELECT SERVICES → AUTO-FILLS BOOKING)
+       ============================================================ */
+    .svc-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .svc-tab {
+      background: transparent;
+      border: 1px solid var(--line-dark);
+      color: var(--ink-2);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .svc-tab.active { background: var(--espresso); color: #FFFFFF; border-color: var(--espresso); }
+
+    .svc-list { border-top: 1px solid var(--line-dark); }
+    .svc-row {
+      display: grid;
+      grid-template-columns: 1fr 120px auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .svc-row strong { display: block; font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--espresso); line-height: 1.15; }
+    .svc-row small { color: var(--ink-2); font-size: 13px; }
+    .svc-dur { font-size: 12.5px; color: var(--ink-3); font-weight: 500; text-align: right; }
+    .svc-btn {
+      background: transparent;
+      border: 1px solid var(--espresso);
+      color: var(--espresso);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .svc-btn.selected { background: var(--bronze); border-color: var(--bronze); color: #FFFFFF; }
+
+    /* ============================================================
+       BRIDAL & GROOMING DARK EDITORIAL BAND
+       ============================================================ */
+    .bridal-band {
+      background: var(--espresso);
+      color: #FFFFFF;
+      padding: 72px 0;
+    }
+    .bridal-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .bridal-photo {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 3 / 3.6;
+      max-height: 490px;
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .bridal-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .bridal-band .kicker { color: var(--bronze-light); }
+    .bridal-band h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 600;
+      margin: 0 0 12px;
+      line-height: 1.06;
+    }
+    .bridal-band > .container p { color: rgba(255,255,255,0.74); }
+    .pkg-stack { margin: 24px 0 28px; border-top: 1px solid rgba(255,255,255,0.14); }
+    .pkg-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .pkg-item strong { font-family: var(--serif); font-size: 22px; font-weight: 600; display: block; line-height: 1.1; color: #FFFFFF; }
+    .pkg-item small { color: rgba(255,255,255,0.68); font-size: 13px; display: block; margin-top: 4px; }
+    .pkg-btn {
+      background: transparent;
+      border: 1px solid var(--bronze-light);
+      color: var(--bronze-light);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pkg-btn:hover { background: var(--bronze-light); color: var(--espresso); }
+
+    /* ============================================================
+       APPOINTMENT BOOKING SECTION
+       ============================================================ */
+    .book-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .detail-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+      border-top: 1px solid var(--line-dark);
+    }
+    .detail-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .detail-list strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--bronze);
+      margin-bottom: 3px;
+    }
+    .form-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 32px;
+    }
+    .selected-box {
+      background: var(--champagne);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .selected-box strong { color: var(--espresso); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fld { display: flex; flex-direction: column; gap: 5px; }
+    .fld-full { grid-column: 1 / -1; }
+    .fld label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+    .fld input, .fld select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line-dark);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #FFFFFF;
+      color: var(--ink);
+      outline: none;
+    }
+    .fld input:focus, .fld select:focus { border-color: var(--espresso); }
+
+    /* ============================================================
+       REVIEWS & FOOTER
+       ============================================================ */
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .rev-card { background: var(--silk); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
+    .stars { color: var(--bronze); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+    .rev-card p { margin: 0 0 14px; font-family: var(--serif); font-size: 16px; font-style: italic; color: var(--ink); }
+    .rev-card strong { font-size: 13px; color: var(--espresso); }
+    .rev-card span { display: block; font-size: 11.5px; color: var(--ink-3); }
+
+    footer {
+      background: var(--espresso);
+      color: rgba(255,255,255,0.75);
+      padding: 52px 0 28px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    footer h4 { font-family: var(--serif); font-size: 20px; color: #FFFFFF; margin: 0 0 10px; font-weight: 600; }
+    footer p, footer li { font-size: 13.5px; margin: 0 0 6px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 20px; font-size: 12px; color: rgba(255,255,255,0.52); }
+
+    /* Modal */
+    .overlay { position: fixed; inset: 0; background: rgba(26,23,21,0.58); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .modal { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-box { background: #ECE5DD; width: min(440px, 100%); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
+    .modal-head { background: #075E54; color: #FFFFFF; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .wa-bubble { margin: 16px; background: #DCF8C6; padding: 13px 15px; border-radius: 12px 4px 12px 12px; font-size: 13px; white-space: pre-wrap; color: #1A1A1A; max-height: 280px; overflow-y: auto; }
+    .modal-actions { padding: 0 16px 16px; display: flex; gap: 8px; }
+    .modal-actions .btn { flex: 1; padding: 11px 14px; font-size: 12.5px; }
+
+    /* ============================================================
+       RESPONSIVE (320px – 1024px)
+       ============================================================ */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-grid, .bridal-grid, .book-grid { grid-template-columns: 1fr; gap: 28px; }
+      .look-grid, .rev-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .bridal-photo { max-height: 380px; aspect-ratio: 4 / 3; }
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding-inline: 16px; }
+      .nav { height: 58px; gap: 10px; }
+      .brand-main { font-size: 20px; }
+      .brand-sub { display: none; }
+      .nav-cta { padding: 8px 13px; font-size: 11px; }
+      .hero { padding: 24px 0 34px; }
+      .hero h1 { font-size: clamp(2.35rem, 10.5vw, 3rem); }
+      .hero-lead { font-size: 14.5px; margin-bottom: 20px; }
+      .btn-row .btn { width: 100%; }
+      .hero-stats { gap: 18px; justify-content: space-between; }
+      .h-stat strong { font-size: 22px; }
+      section, .bridal-band { padding: 48px 0; }
+      .sec-head { margin-bottom: 22px; }
+      .look-grid, .rev-grid { grid-template-columns: 1fr; }
+      .svc-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+      .svc-tabs::-webkit-scrollbar { display: none; }
+      .svc-tab { flex-shrink: 0; padding: 7px 14px; font-size: 12px; }
+      .svc-row { grid-template-columns: 1fr auto; gap: 6px 10px; padding: 14px 4px; }
+      .svc-dur { grid-column: 1 / -1; text-align: left; }
+      .pkg-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .form-card { padding: 22px 16px; }
+      .f-grid { grid-template-columns: 1fr; }
+      .modal-actions { flex-direction: column; }
+    }
+    @media (max-width: 360px) {
+      .brand-main { font-size: 18px; }
+      .nav-cta { padding: 7px 11px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-main">Max Hair &amp; Beauty</span>
+        <span class="brand-sub">Studio · Pal-Adajan, Surat</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#lookbook">Lookbook</a>
+        <a href="#services">Services</a>
+        <a href="#bridal">Bridal</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <div class="nav-right">
+        <a href="#book" class="nav-cta">
+          Book Slot
+          <span class="sel-badge" id="selCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">4.9★ Rated · Galaxy Circle, Pal-Adajan, Surat</div>
+          <h1>Effortless hair.<br /><em>Refined</em> beauty.</h1>
+          <p class="hero-lead">
+            A modern unisex hair, skin, and bridal studio at La Victoria, Pal Gam — tailored styling, calm spa-like comfort, and trusted expertise for everyday confidence and wedding days.
+          </p>
+          <div class="btn-row">
+            <a href="#book" class="btn btn-dark">Book Appointment</a>
+            <a href="#services" class="btn btn-line">Explore Services</a>
+          </div>
+          <div class="hero-stats">
+            <div class="h-stat"><strong>4.9★</strong><span>100+ Google Reviews</span></div>
+            <div class="h-stat"><strong>Unisex</strong><span>Hair, Skin &amp; Bridal</span></div>
+            <div class="h-stat"><strong>10 AM – 8 PM</strong><span>Open All 7 Days</span></div>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/hero-salon.jpg" alt="Max Hair and Beauty Studio interior Pal Adajan Surat" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lookbook (6 UNIQUE Real Photos) -->
+  <section id="lookbook">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Signature Craft</div>
+          <h2 class="sec-title">Inside the Studio</h2>
+        </div>
+        <p class="sec-sub">Precision cuts, luminous color, restorative hair spa rituals, and camera-ready bridal styling under one roof.</p>
+      </div>
+      <div class="look-grid" id="lookGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Service Menu -->
+  <section id="services" class="bg-paper">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Service Menu</div>
+          <h2 class="sec-title">Select Your Services</h2>
+        </div>
+        <p class="sec-sub">Tap Select on any service to add it directly to your appointment request on WhatsApp.</p>
+      </div>
+      <div class="svc-tabs" id="svcTabs"></div>
+      <div class="svc-list" id="svcList"></div>
+    </div>
+  </section>
+
+  <!-- Bridal & Grooming Band -->
+  <div class="bridal-band" id="bridal">
+    <div class="container">
+      <div class="bridal-grid">
+        <div class="bridal-photo">
+          <img src="assets/bridal-banner.jpg" alt="Bridal hair and makeup styling at Max Hair and Beauty Studio" />
+        </div>
+        <div>
+          <div class="kicker">Wedding Season</div>
+          <h2>Bridal &amp; Groom Signature Packages</h2>
+          <p style="color:rgba(255,255,255,0.74);margin:0;">Dedicated pre-bridal skin prep, trial consultations, and calm wedding-morning styling tailored to Surat celebrations.</p>
+          <div class="pkg-stack">
+            <div class="pkg-item">
+              <div>
+                <strong>Complete Bridal Day Look</strong>
+                <small>HD / Airbrush makeup, custom hairstyling, lashes &amp; saree/dupatta draping</small>
+              </div>
+              <button class="pkg-btn" type="button" onclick="inquirePkg('Complete Bridal Day Look')">Inquire</button>
+            </div>
+            <div class="pkg-item">
+              <div>
+                <strong>Pre-Bridal Glow Ritual</strong>
+                <small>Facials, detan, body polishing, manicure, pedicure &amp; hair spa sessions</small>
+              </div>
+              <button class="pkg-btn" type="button" onclick="inquirePkg('Pre-Bridal Glow Ritual')">Inquire</button>
+            </div>
+            <div class="pkg-item">
+              <div>
+                <strong>Groom Signature Styling</strong>
+                <small>Bespoke haircut, beard sculpting, luxury facial &amp; wedding-day finish</small>
+              </div>
+              <button class="pkg-btn" type="button" onclick="inquirePkg('Groom Signature Styling')">Inquire</button>
+            </div>
+          </div>
+          <a href="#book" class="btn btn-bronze">Book Consultation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appointment Booking -->
+  <section id="book">
+    <div class="container">
+      <div class="book-grid">
+        <div>
+          <div class="kicker">Visit Pal-Adajan</div>
+          <h2 class="sec-title" style="margin-bottom:12px;">Reserve Your Appointment</h2>
+          <p style="color:var(--ink-2);margin:0;">Choose your preferred stylist, date, and services — confirm instantly with our reception desk on WhatsApp.</p>
+          <ul class="detail-list">
+            <li><strong>Studio Address</strong>G-50, La Victoria Shopping Centre, Opp. Suryam Villa, Near Galaxy Circle, Pal Gam, Adajan, Surat – 394510</li>
+            <li><strong>Call / WhatsApp</strong>+91 95868 23911 · +91 95868 23910</li>
+            <li><strong>Instagram</strong>@max_hair_n_beauty_studio</li>
+            <li><strong>Hours</strong>Monday – Sunday: 10:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <div class="selected-box">
+            <strong>Selected Services</strong>
+            <span id="selectedList">No services selected yet — pick above or describe below</span>
+          </div>
+          <div class="f-grid">
+            <div class="fld">
+              <label for="bName">Full Name</label>
+              <input id="bName" type="text" placeholder="e.g. Riya Desai" />
+            </div>
+            <div class="fld">
+              <label for="bPhone">Mobile Number</label>
+              <input id="bPhone" type="tel" placeholder="+91 98XXX XXXXX" />
+            </div>
+            <div class="fld">
+              <label for="bDate">Preferred Date</label>
+              <input id="bDate" type="date" />
+            </div>
+            <div class="fld">
+              <label for="bTime">Preferred Slot</label>
+              <select id="bTime">
+                <option>10:00 AM – 12:30 PM</option>
+                <option>12:30 PM – 3:30 PM</option>
+                <option selected>3:30 PM – 6:00 PM</option>
+                <option>6:00 PM – 8:00 PM</option>
+              </select>
+            </div>
+            <div class="fld fld-full">
+              <label for="bStylist">Preferred Stylist</label>
+              <select id="bStylist">
+                <option>Any Available Specialist</option>
+                <option>Vishal (Senior Hair Stylist)</option>
+                <option>Bridal &amp; Makeup Team</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-wa" style="width:100%;margin-top:18px;" id="confirmBtn" type="button">Request Slot on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="bg-paper">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Client Impressions</div>
+          <h2 class="sec-title">4.9★ Rated in Pal-Adajan</h2>
+        </div>
+        <p class="sec-sub">Trusted by regular clients across Adajan and Pal for polished results and a relaxing studio atmosphere.</p>
+      </div>
+      <div class="rev-grid">
+        <div class="rev-card"><div class="stars">★★★★★</div><p>“Loved my haircut and styling by Vishal. Calm, clean ambience and the staff actually listens to what suits your hair.”</p><strong>Pooja M. <span>Pal Gam, Surat · Google Review</span></strong></div>
+        <div class="rev-card"><div class="stars">★★★★★</div><p>“Tried their keratin and hair spa — results lasted months and my hair felt genuinely healthy, not flat or frizzy.”</p><strong>Sneha R. <span>Galaxy Circle · Regular Client</span></strong></div>
+        <div class="rev-card"><div class="stars">★★★★★</div><p>“Best unisex salon near Adajan for both grooming and family bridal prep. Super hygienic and punctual service.”</p><strong>Karan J. <span>Adajan, Surat · Google Review</span></strong></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h4>Max Hair &amp; Beauty Studio</h4>
+          <p>G-50, La Victoria Shopping Centre, Opp. Suryam Villa, Near Galaxy Circle, Pal Gam, Adajan, Surat – 394510</p>
+          <p style="color:var(--bronze-light);font-weight:600;margin-top:8px;">+91 95868 23911 / +91 95868 23910</p>
+        </div>
+        <div>
+          <h4>Hours &amp; Social</h4>
+          <ul>
+            <li>Open Daily: 10:00 AM – 8:00 PM</li>
+            <li>Instagram: @max_hair_n_beauty_studio</li>
+            <li>Prior appointment recommended</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#lookbook">Studio Lookbook</a></li>
+            <li><a href="#services">Service Menu</a></li>
+            <li><a href="#bridal">Bridal Packages</a></li>
+            <li><a href="#book">Book Appointment</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Max Hair &amp; Beauty Studio, Pal-Adajan, Surat.</span>
+        <span>Website Concept · Vaibhav Bhatt</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Modal -->
+  <div class="overlay" id="overlay"></div>
+  <div class="modal" id="waModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><strong style="display:block;font-size:14px;">Max Hair &amp; Beauty · WhatsApp</strong><small style="opacity:.8;">+91 95868 23911</small></div>
+        <button id="closeModal" type="button" style="background:rgba(255,255,255,0.18);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;">&times;</button>
+      </div>
+      <div class="wa-bubble" id="waText"></div>
+      <div class="modal-actions">
+        <button class="btn btn-dark" id="copyBtn" type="button">Copy Message</button>
+        <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUM = "919586823911";
+
+    const LOOKS = [
+      { cat: "Hair", title: "Signature Cuts & Styling", img: "assets/look-haircut.jpg", desc: "Precision face-framing haircuts, layers, and long-lasting salon blowouts." },
+      { cat: "Color", title: "Balayage & Global Color", img: "assets/look-color.jpg", desc: "Dimensional highlights, root touch-ups, and gloss toning with ammonia-free options." },
+      { cat: "Care", title: "Keratin & Hair Spa", img: "assets/look-spa.jpg", desc: "Deep-repair scalp rituals, keratin smoothing, and frizz control built for Surat humidity." },
+      { cat: "Skin", title: "Facials & Skin Rituals", img: "assets/look-facial.jpg", desc: "Brightening cleanups, detan therapy, and hydrating pre-event skin treatments." },
+      { cat: "Bridal", title: "Bridal Makeup & Draping", img: "assets/look-bridal.jpg", desc: "Luminous, sweat-resistant HD & airbrush bridal finishes with custom hairstyling." },
+      { cat: "Men", title: "Grooming & Beard Design", img: "assets/look-grooming.jpg", desc: "Classic fades, hot-towel beard sculpting, and tailored men’s grooming packages." },
+    ];
+
+    document.getElementById("lookGrid").innerHTML = LOOKS.map((l) => `
+      <article class="look-card">
+        <div class="look-img"><img src="${l.img}" alt="${l.title}" loading="lazy" /></div>
+        <div class="look-body">
+          <div class="look-cat">${l.cat}</div>
+          <h3>${l.title}</h3>
+          <p>${l.desc}</p>
+        </div>
+      </article>
+    `).join("");
+
+    const SERVICES = [
+      { cat: "Hair & Styling", name: "Women’s Precision Haircut & Blowdry", desc: "Consultation, wash, tailored cut & finish", dur: "45 min" },
+      { cat: "Hair & Styling", name: "Men’s Haircut & Wash", desc: "Sharp contemporary styling & finish", dur: "30 min" },
+      { cat: "Hair & Styling", name: "Event Blowout / Tong Waves", desc: "Party-ready volume or sleek styling", dur: "40 min" },
+      { cat: "Color & Treatments", name: "Global Hair Color / Root Touch-Up", desc: "Custom shade matching & shine glaze", dur: "90 min" },
+      { cat: "Color & Treatments", name: "Balayage / Dimensional Highlights", desc: "Sun-kissed blended color crafted to order", dur: "150 min" },
+      { cat: "Color & Treatments", name: "Keratin / Botox Smoothing", desc: "Frizz-free humidity protection for months", dur: "150 min" },
+      { cat: "Color & Treatments", name: "Relaxing Hair Spa Ritual", desc: "Deep scalp massage & hydration mask", dur: "60 min" },
+      { cat: "Skin & Facials", name: "Hydrating Glow Facial", desc: "Targeted cleansing, massage & glow mask", dur: "60 min" },
+      { cat: "Skin & Facials", name: "Detan, Waxing & Grooming", desc: "Hygienic skin-safe body care essentials", dur: "45 min" },
+      { cat: "Bridal & Grooming", name: "Bridal / Sider Party Makeup", desc: "HD or airbrush look with hair & draping", dur: "120 min" },
+      { cat: "Bridal & Grooming", name: "Groom Beard Sculpt & Facial", desc: "Wedding-ready grooming combo", dur: "75 min" },
+    ];
+
+    let activeCat = "All";
+    const chosen = new Set();
+
+    function renderServices() {
+      const cats = ["All", ...new Set(SERVICES.map((s) => s.cat))];
+      document.getElementById("svcTabs").innerHTML = cats
+        .map((c) => `<button type="button" class="svc-tab ${c === activeCat ? "active" : ""}" onclick="activeCat='${c}';renderServices()">${c}</button>`).join("");
+      const list = activeCat === "All" ? SERVICES : SERVICES.filter((s) => s.cat === activeCat);
+      document.getElementById("svcList").innerHTML = list.map((s) => {
+        const isSel = chosen.has(s.name);
+        return `
+          <div class="svc-row">
+            <div><strong>${s.name}</strong><small>${s.desc}</small></div>
+            <div class="svc-dur">${s.dur}</div>
+            <button type="button" class="svc-btn ${isSel ? "selected" : ""}" onclick="toggleSvc('${s.name.replace(/'/g, "\\'")}')">${isSel ? "Added ✓" : "+ Select"}</button>
+          </div>`;
+      }).join("");
+      document.getElementById("selCount").textContent = chosen.size;
+      document.getElementById("selectedList").textContent = chosen.size
+        ? [...chosen].join(" • ")
+        : "No services selected yet — pick above or share in chat";
+    }
+    function toggleSvc(name) {
+      if (chosen.has(name)) chosen.delete(name); else chosen.add(name);
+      renderServices();
+    }
+
+    document.getElementById("bDate").value = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+
+    let lastMsg = "";
+    function openModal(txt) {
+      lastMsg = txt;
+      document.getElementById("waText").textContent = txt;
+      document.getElementById("waLink").href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(txt)}`;
+      document.getElementById("waModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("waModal").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+    }
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("overlay").addEventListener("click", closeModal);
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(lastMsg);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Message", 1500);
+    });
+
+    function inquirePkg(pkg) {
+      openModal(`Hi Max Hair & Beauty Studio (Pal-Adajan),\nI'd like details and availability for: *${pkg}*.\n\nPlease share package options on WhatsApp. Thank you!`);
+    }
+
+    document.getElementById("confirmBtn").addEventListener("click", () => {
+      const name = document.getElementById("bName").value.trim() || "Guest";
+      const phone = document.getElementById("bPhone").value.trim() || "Shared on WhatsApp";
+      const date = document.getElementById("bDate").value;
+      const time = document.getElementById("bTime").value;
+      const stylist = document.getElementById("bStylist").value;
+      const svcs = chosen.size ? [...chosen].join(", ") : "Consultation / Haircut";
+      openModal(
+        `Hi Max Hair & Beauty Studio (Pal-Adajan),\nI'd like to book an appointment:\n\n` +
+        `• Name: ${name}\n` +
+        `• Number: ${phone}\n` +
+        `• Services: ${svcs}\n` +
+        `• Date: ${date}\n` +
+        `• Slot: ${time}\n` +
+        `• Stylist: ${stylist}\n\n` +
+        `Please confirm availability. Thank you!`
+      );
+    });
+
+    renderServices();
+  </script>
+</body>
+</html>
