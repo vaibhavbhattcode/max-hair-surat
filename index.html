@@ -157,13 +157,64 @@
       align-items: center;
     }
     .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--bronze);
-      margin-bottom: 14px;
+      color: var(--espresso);
+      background: var(--champagne);
+      border: 1px solid var(--line-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
     }
+    .eyebrow .star-dot { color: var(--bronze); font-size: 12px; }
+    .hero-reassure {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin: -16px 0 24px;
+      letter-spacing: 0.01em;
+    }
+    .perk-line {
+      background: #F4EFE8;
+      border-left: 2.5px solid var(--bronze);
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--espresso);
+      margin-bottom: 14px;
+      border-radius: 0 6px 6px 0;
+    }
+    /* Sticky Mobile Call + WhatsApp Action Dock (Conversion Booster!) */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 160;
+      background: rgba(250,248,245,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line-dark);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      gap: 8px;
+    }
+    .mobile-dock a, .mobile-dock button {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--espresso);
+      cursor: pointer;
+    }
+    .dock-call { background: #FFFFFF; color: var(--espresso); }
+    .dock-wa { background: var(--wa); color: #FFFFFF; border-color: var(--wa) !important; }
     .hero h1 {
       font-family: var(--serif);
       font-size: clamp(2.6rem, 5.2vw, 4.4rem);
@@ -513,18 +564,24 @@
     }
     @media (max-width: 640px) {
       .container { padding-inline: 16px; }
-      .nav { height: 58px; gap: 10px; }
-      .brand-main { font-size: 20px; }
+      .nav { height: 56px; gap: 8px; }
+      .brand { min-width: 0; }
+      .brand-main { font-size: 17.5px; letter-spacing: 0.03em; }
       .brand-sub { display: none; }
-      .nav-cta { padding: 8px 13px; font-size: 11px; }
-      .hero { padding: 24px 0 34px; }
-      .hero h1 { font-size: clamp(2.35rem, 10.5vw, 3rem); }
-      .hero-lead { font-size: 14.5px; margin-bottom: 20px; }
-      .btn-row .btn { width: 100%; }
-      .hero-stats { gap: 18px; justify-content: space-between; }
-      .h-stat strong { font-size: 22px; }
-      section, .bridal-band { padding: 48px 0; }
-      .sec-head { margin-bottom: 22px; }
+      .nav-cta { padding: 7px 12px; font-size: 10.5px; letter-spacing: 0.05em; gap: 5px; }
+      .sel-badge { min-width: 16px; height: 16px; font-size: 9.5px; }
+      .hero { padding: 18px 0 28px; }
+      .eyebrow { font-size: 9.8px; padding: 5px 10px; letter-spacing: 0.04em; margin-bottom: 12px; max-width: 100%; }
+      .hero h1 { font-size: clamp(2.15rem, 10.5vw, 2.85rem); margin-bottom: 11px; }
+      .hero-lead { font-size: 13.8px; line-height: 1.5; margin-bottom: 18px; }
+      .btn-row { gap: 9px; margin-bottom: 18px; }
+      .btn-row .btn { width: 100%; padding: 11px 18px; font-size: 12px; }
+      .hero-reassure { font-size: 11px; margin: -8px 0 18px; text-align: center; }
+      .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 14px; text-align: center; }
+      .h-stat strong { font-size: 17px; white-space: nowrap; }
+      .h-stat span { font-size: 10px; line-height: 1.25; display: block; margin-top: 2px; }
+      section, .bridal-band { padding: 44px 0; }
+      .sec-head { margin-bottom: 20px; }
       .look-grid, .rev-grid { grid-template-columns: 1fr; }
       .svc-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
       .svc-tabs::-webkit-scrollbar { display: none; }
@@ -532,13 +589,18 @@
       .svc-row { grid-template-columns: 1fr auto; gap: 6px 10px; padding: 14px 4px; }
       .svc-dur { grid-column: 1 / -1; text-align: left; }
       .pkg-item { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .form-card { padding: 22px 16px; }
+      .form-card { padding: 20px 15px; }
       .f-grid { grid-template-columns: 1fr; }
+      footer { padding: 44px 0 82px; }
+      .mobile-dock { display: flex; }
       .modal-actions { flex-direction: column; }
     }
-    @media (max-width: 360px) {
-      .brand-main { font-size: 18px; }
-      .nav-cta { padding: 7px 11px; font-size: 10.5px; }
+    @media (max-width: 350px) {
+      .container { padding-inline: 12px; }
+      .brand-main { font-size: 15.5px; letter-spacing: 0.02em; }
+      .nav-cta { padding: 6px 10px; font-size: 10px; }
+      .sel-badge { display: none; }
+      .h-stat strong { font-size: 15px; }
     }
   </style>
 </head>
@@ -570,7 +632,7 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">4.9★ Rated · Galaxy Circle, Pal-Adajan, Surat</div>
+          <div class="eyebrow"><span class="star-dot">★</span> 4.9 Rated · 100+ Google Reviews · Pal-Adajan</div>
           <h1>Effortless hair.<br /><em>Refined</em> beauty.</h1>
           <p class="hero-lead">
             A modern unisex hair, skin, and bridal studio at La Victoria, Pal Gam — tailored styling, calm spa-like comfort, and trusted expertise for everyday confidence and wedding days.
@@ -579,10 +641,11 @@
             <a href="#book" class="btn btn-dark">Book Appointment</a>
             <a href="#services" class="btn btn-line">Explore Services</a>
           </div>
+          <div class="hero-reassure">Free consultation · Instant WhatsApp confirmation · Hygienic studio</div>
           <div class="hero-stats">
-            <div class="h-stat"><strong>4.9★</strong><span>100+ Google Reviews</span></div>
-            <div class="h-stat"><strong>Unisex</strong><span>Hair, Skin &amp; Bridal</span></div>
-            <div class="h-stat"><strong>10 AM – 8 PM</strong><span>Open All 7 Days</span></div>
+            <div class="h-stat"><strong>4.9★</strong><span>100+ Reviews</span></div>
+            <div class="h-stat"><strong>Unisex</strong><span>Hair &amp; Bridal</span></div>
+            <div class="h-stat"><strong>10–8 PM</strong><span>All 7 Days</span></div>
           </div>
         </div>
         <div class="hero-photo">
@@ -678,6 +741,7 @@
         </div>
 
         <div class="form-card">
+          <div class="perk-line"><strong>New Client Care:</strong> Complimentary hair &amp; scalp consultation with every appointment.</div>
           <div class="selected-box">
             <strong>Selected Services</strong>
             <span id="selectedList">No services selected yet — pick above or describe below</span>
@@ -769,6 +833,12 @@
       </div>
     </div>
   </footer>
+
+  <!-- Sticky Mobile Conversion Dock (Call + WhatsApp) -->
+  <div class="mobile-dock" aria-label="Quick contact actions">
+    <a class="dock-call" href="tel:+919586823911">Call Now</a>
+    <button class="dock-wa" type="button" onclick="openQuickWa()">WhatsApp Book</button>
+  </div>
 
   <!-- WhatsApp Modal -->
   <div class="overlay" id="overlay"></div>
@@ -874,6 +944,10 @@
 
     function inquirePkg(pkg) {
       openModal(`Hi Max Hair & Beauty Studio (Pal-Adajan),\nI'd like details and availability for: *${pkg}*.\n\nPlease share package options on WhatsApp. Thank you!`);
+    }
+    function openQuickWa() {
+      const svcs = chosen.size ? ` for ${[...chosen].join(", ")}` : "";
+      openModal(`Hi Max Hair & Beauty Studio (Pal-Adajan),\nI'd like to check available appointment slots${svcs}.\n\nPlease confirm timing. Thank you!`);
     }
 
     document.getElementById("confirmBtn").addEventListener("click", () => {
